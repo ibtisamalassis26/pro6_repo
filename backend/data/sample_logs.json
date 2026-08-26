@@ -1,0 +1,35 @@
+[
+  {
+    "timestamp": "2026-08-26T14:00:00",
+    "source_ip": "192.168.1.50",
+    "destination_ip": "10.0.0.1",
+    "event_type": "login",
+    "action": "allow",
+    "port": 22,
+    "status": "failed",
+    "failed_login_count": 1,
+    "request_rate_per_min": 5
+  },
+  {
+    "timestamp": "2026-08-26T14:01:00",
+    "source_ip": "192.168.1.50",
+    "destination_ip": "10.0.0.1",
+    "event_type": "login",
+    "action": "deny",
+    "port": 22,
+    "status": "failed",
+    "failed_login_count": 8,
+    "request_rate_per_min": 120
+  },
+  {
+    "timestamp": "2026-08-26T14:02:00",
+    "source_ip": "10.0.0.15",
+    "destination_ip": "10.0.0.2",
+    "event_type": "http_request",
+    "action": "allow",
+    "port": 80,
+    "status": "success",
+    "failed_login_count": 0,
+    "request_rate_per_min": 12
+  }
+]
