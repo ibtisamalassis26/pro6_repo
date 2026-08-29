@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = 'https://pro6-repo.onrender.com';
 const WS_BASE_URL = 'ws://localhost:8000/ws/threats';
 
 export async function fetchThreats() {
