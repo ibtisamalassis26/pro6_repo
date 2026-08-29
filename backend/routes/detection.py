@@ -12,7 +12,7 @@ router = APIRouter(prefix="/api", tags=["Detection"])
 async def detect_threat(log_event: LogEventRequest):
     result = process_event_detection(log_event.model_dump())
 
-    # Trigger CrewAI report explanation for anomalous/suspicious events
+    # Handle Agent execution safely without crashing the API route
     if result["risk_level"] in ["Medium", "High", "Critical"]:
         try:
             explanation = run_threat_analysis_crew(result)
@@ -22,7 +22,6 @@ async def detect_threat(log_event: LogEventRequest):
     else:
         result["agent_report"] = "Normal activity. No investigation required."
 
-    # Push live notification to connected React clients via WebSockets
     await manager.broadcast(result)
 
     return result
